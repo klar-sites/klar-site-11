@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design System · Field Journal of Curiosity</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* Documentation chrome only — not part of the design system. Every rule is prefixed .ds-. */
+    .ds-page {
+      padding-top: var(--space-8);
+      padding-bottom: var(--space-16);
+    }
+
+    .ds-block {
+      margin-top: var(--space-12);
+      padding: var(--space-8);
+      border: var(--border-width-1) solid var(--border);
+      border-radius: var(--radius-xl);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ds-block > h2 {
+      margin-bottom: var(--space-2);
+      font-size: var(--text-3xl);
+    }
+
+    .ds-note {
+      max-width: 58rem;
+      margin-bottom: var(--space-6);
+      color: var(--muted-foreground);
+    }
+
+    .ds-subhead {
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-4);
+      padding-top: var(--space-6);
+      border-top: var(--border-width-1) solid var(--border);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+    }
+
+    .ds-subhead:first-child {
+      margin-top: var(--space-0);
+      padding-top: var(--space-0);
+      border-top: 0;
+    }
+
+    .ds-showcase-hero {
+      padding: var(--space-16) var(--space-4);
+      border-bottom: var(--border-width-1) solid var(--border);
+    }
+
+    .ds-showcase-hero__inner {
+      width: min(100% - var(--space-8), var(--content-wide));
+      margin-right: auto;
+      margin-left: auto;
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .ds-showcase-hero__badge {
+      width: fit-content;
+    }
+
+    .ds-showcase-hero__title {
+      max-width: 12ch;
+      font-size: var(--text-5xl);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tighter);
+    }
+
+    .ds-showcase-hero__lead {
+      max-width: 48rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      line-height: var(--leading-relaxed);
+    }
+
+    .ds-showcase-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .ds-showcase-hero__stats {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .ds-specimens {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .ds-specimens--grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      align-items: stretch;
+    }
+
+    .ds-specimens--stack {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .ds-sections {
+      gap: var(--space-12);
+    }
+
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: var(--space-4);
+    }
+
+    .ds-swatch {
+      overflow: hidden;
+      border: var(--border-width-1) solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+    }
+
+    .ds-swatch__chip {
+      min-height: 5.5rem;
+      border-bottom: var(--border-width-1) solid var(--border);
+    }
+
+    .ds-swatch__meta {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .ds-type-row {
+      display: grid;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-0);
+      border-bottom: var(--border-width-1) solid var(--border);
+    }
+
+    .ds-type-row:last-child {
+      border-bottom: 0;
+    }
+
+    .ds-type-row__label {
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+    }
+
+    .ds-scale {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .ds-scale__row {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: var(--space-4);
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    .ds-scale__bar {
+      min-height: var(--space-4);
+      border: var(--border-width-1) solid var(--border);
+      border-radius: var(--radius-full);
+      background: var(--accent);
+    }
+
+    .ds-scale__bar--1 { width: var(--space-1); }
+    .ds-scale__bar--2 { width: var(--space-2); }
+    .ds-scale__bar--3 { width: var(--space-3); }
+    .ds-scale__bar--4 { width: var(--space-4); }
+    .ds-scale__bar--6 { width: var(--space-6); }
+    .ds-scale__bar--8 { width: var(--space-8); }
+    .ds-scale__bar--12 { width: var(--space-12); }
+    .ds-scale__bar--16 { width: var(--space-16); }
+    .ds-scale__bar--20 { width: var(--space-20); }
+
+    .ds-radius-row,
+    .ds-shadow-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: var(--space-4);
+    }
+
+    .ds-radius-sample,
+    .ds-shadow-sample {
+      min-height: 5.5rem;
+      display: grid;
+      place-items: center;
+      border: var(--border-width-1) solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .ds-layout-sample {
+      min-height: 4rem;
+      padding: var(--space-4);
+      border: var(--border-width-1) dashed var(--border);
+      border-radius: var(--radius-md);
+      background: var(--muted);
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .ds-mini {
+      padding: var(--space-3);
+      border: var(--border-width-1) solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--muted);
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    @media (min-width: 768px) {
+      .ds-showcase-hero__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .ds-type-row {
+        grid-template-columns: 12rem 1fr;
+        align-items: baseline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner container-wide">
+      <a class="brand" href="/index.html">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__text">
+          <span>Field Journal</span>
+          <span class="brand__kicker">Light-trap cabinet</span>
+        </span>
+      </a>
+      <nav class="site-header__nav" aria-label="Design system sections">
+        <a class="nav-link" href="#foundations">Foundations</a>
+        <a class="nav-link" href="#components">Components</a>
+        <a class="nav-link" href="#sections">Sections</a>
+      </nav>
+      <div class="site-header__actions">
+        <button class="btn btn-outline btn-sm" type="button" aria-label="Toggle theme">Tone</button>
+        <a class="btn btn-primary btn-sm" href="/index.html">Open journal</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="ds-showcase-hero" id="top">
+    <div class="ds-showcase-hero__inner">
+      <span class="badge ds-showcase-hero__badge">Design system</span>
+      <h1 class="ds-showcase-hero__title">A cabinet for captured curiosities.</h1>
+      <p class="ds-showcase-hero__lead">
+        The journal behaves like a light-trap cabinet: shallow drawers, vellum slips, specimen labels, brass pins, and quiet threads between collected observations.
+      </p>
+      <div class="ds-showcase-hero__actions">
+        <a class="btn btn-primary" href="#components">Inspect components</a>
+        <a class="btn btn-outline" href="#sections">Browse insertable sections</a>
+      </div>
+      <div class="ds-showcase-hero__stats">
+        <div class="slip p-4">
+          <span class="specimen__label">Rule 01</span>
+          <p class="mt-2">Every surface feels like a partly opened drawer or pinned slip.</p>
+        </div>
+        <div class="slip p-4">
+          <span class="specimen__label">Rule 02</span>
+          <p class="mt-2">Labels, dates, codes, and marginal notes come before explanation.</p>
+        </div>
+        <div class="slip p-4">
+          <span class="specimen__label">Movement</span>
+          <p class="mt-2">Visitors move by following drawer pulls, thread marks, and evidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container-wide ds-page">
+    <section class="ds-block" id="foundations">
+      <h2>Foundations</h2>
+      <p class="ds-note">The token layer creates a warm paper cabinet in light mode and a low-lit specimen room in dark mode.</p>
+
+      <h3 class="ds-subhead">Background color</h3>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-background"></div><div class="ds-swatch__meta"><strong>Page</strong><span>bg-background</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-foreground"></div><div class="ds-swatch__meta"><strong>Ink</strong><span>bg-foreground</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-primary"></div><div class="ds-swatch__meta"><strong>Rust mark</strong><span>bg-primary</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-secondary"></div><div class="ds-swatch__meta"><strong>Drawer paper</strong><span>bg-secondary</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-muted"></div><div class="ds-swatch__meta"><strong>Muted slip</strong><span>bg-muted</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-accent"></div><div class="ds-swatch__meta"><strong>Brass pin</strong><span>bg-accent</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-card"></div><div class="ds-swatch__meta"><strong>Vellum card</strong><span>bg-card</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip bg-destructive"></div><div class="ds-swatch__meta"><strong>Red annotation</strong><span>bg-destructive</span></div></div>
+      </div>
+
+      <h3 class="ds-subhead">Text color</h3>
+      <div class="ds-specimens">
+        <span class="tag text-foreground">text-foreground</span>
+        <span class="tag text-primary">text-primary</span>
+        <span class="tag text-muted-foreground">text-muted-foreground</span>
+        <span class="tag bg-primary text-primary-foreground">text-primary-foreground</span>
+        <span class="tag bg-accent text-accent-foreground">text-accent-foreground</span>
+        <span class="tag text-destructive">text-destructive</span>
+      </div>
+
+      <h3 class="ds-subhead">Typography</h3>
+      <div class="ds-type-row"><span class="ds-type-row__label">Display</span><span class="text-5xl font-normal tracking-tighter leading-tight font-serif">A moth writes with powdered wings.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Heading 1</span><span class="text-4xl font-normal tracking-tight leading-tight font-serif">The rain collected in the hinge.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Heading 2</span><span class="text-3xl font-normal tracking-tight leading-snug font-serif">Notes from the cabinet rail.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Heading 3</span><span class="text-2xl font-normal leading-snug font-serif">Small findings, carefully kept.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Lead</span><span class="text-xl font-normal leading-relaxed font-serif">A field note should slow the hand before it answers the question.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Body</span><span class="text-base font-normal leading-normal">Plain observation text remains quiet, legible, and close to the page.</span></div>
+      <div class="ds-type-row"><span class="ds-type-row__label">Meta</span><span class="text-xs font-medium uppercase tracking-wider font-mono">Specimen code · north window · 06:12</span></div>
+
+      <h3 class="ds-subhead">Spacing</h3>
+      <div class="ds-scale">
+        <div class="ds-scale__row"><span>space-1</span><div class="ds-scale__bar ds-scale__bar--1"></div></div>
+        <div class="ds-scale__row"><span>space-2</span><div class="ds-scale__bar ds-scale__bar--2"></div></div>
+        <div class="ds-scale__row"><span>space-3</span><div class="ds-scale__bar ds-scale__bar--3"></div></div>
+        <div class="ds-scale__row"><span>space-4</span><div class="ds-scale__bar ds-scale__bar--4"></div></div>
+        <div class="ds-scale__row"><span>space-6</span><div class="ds-scale__bar ds-scale__bar--6"></div></div>
+        <div class="ds-scale__row"><span>space-8</span><div class="ds-scale__bar ds-scale__bar--8"></div></div>
+        <div class="ds-scale__row"><span>space-12</span><div class="ds-scale__bar ds-scale__bar--12"></div></div>
+        <div class="ds-scale__row"><span>space-16</span><div class="ds-scale__bar ds-scale__bar--16"></div></div>
+        <div class="ds-scale__row"><span>space-20</span><div class="ds-scale__bar ds-scale__bar--20"></div></div>
+      </div>
+
+      <h3 class="ds-subhead">Border and border color</h3>
+      <div class="ds-specimens">
+        <div class="ds-mini border">border</div>
+        <div class="ds-mini border-2 border-primary">border-2 border-primary</div>
+        <div class="ds-mini border-4 border-accent">border-4 border-accent</div>
+        <div class="ds-mini border border-muted">border-muted</div>
+        <div class="ds-mini border border-foreground">border-foreground</div>
+      </div>
+
+      <h3 class="ds-subhead">Radius</h3>
+      <div class="ds-radius-row">
+        <div class="ds-radius-sample rounded-none">none</div>
+        <div class="ds-radius-sample rounded-sm">small</div>
+        <div class="ds-radius-sample rounded-md">medium</div>
+        <div class="ds-radius-sample rounded-lg">large</div>
+        <div class="ds-radius-sample rounded-xl">extra large</div>
+        <div class="ds-radius-sample rounded-full">full</div>
+      </div>
+
+      <h3 class="ds-subhead">Shadows</h3>
+      <div class="ds-shadow-row">
+        <div class="ds-shadow-sample shadow-none">none</div>
+        <div class="ds-shadow-sample shadow-sm">small</div>
+        <div class="ds-shadow-sample shadow-md">medium</div>
+        <div class="ds-shadow-sample shadow-lg">large</div>
+        <div class="ds-shadow-sample shadow-inner">inner</div>
+      </div>
+
+      <h3 class="ds-subhead">Display, flexbox, grid columns, gap, sizing, position, object fit, effects</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="ds-layout-sample flex items-center justify-center">flex · centered</div>
+        <div class="ds-layout-sample grid grid-cols-2 gap-2"><span class="ds-mini">A</span><span class="ds-mini">B</span></div>
+        <div class="ds-layout-sample relative overflow-hidden"><span>relative · overflow-hidden</span></div>
+      </div>
+
+      <h3 class="ds-subhead">Rich text</h3>
+      <div class="prose container-narrow">
+        <h1>Field note sample</h1>
+        <p>Long-form entries use the <code>prose</code> wrapper so pasted journal writing keeps the same patient rhythm as the rest of the cabinet.</p>
+        <h2>Observed sequence</h2>
+        <p>The glass held three kinds of morning: condensation, reflected leaves, and the small amber flare of a streetlamp refusing to go out.</p>
+        <ul>
+          <li>A thin crescent of dust gathered on the lower pane.</li>
+          <li>The moth returned to the same screw head twice.</li>
+          <li>One drop moved only after the tram passed.</li>
+        </ul>
+        <blockquote>Not every discovery announces itself. Some wait until the room becomes quiet enough to notice the hinge.</blockquote>
+        <p>Continue with a related <a href="/article.html">immersive article</a>.</p>
+        <figure>
+          <img class="aspect-video object-cover" src="https://images.unsplash.com/photo-1495231916356-a86217efff12?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A close view of papers and natural specimens on a desk" />
+          <figcaption>Cabinet surface, after rain</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ds-block" id="components">
+      <h2>Component Library</h2>
+      <p class="ds-note">Components are semantic pieces of the cabinet: tabs, labels, slips, ledgers, pinned specimens, and field forms.</p>
+
+      <h3 class="ds-subhead">Buttons</h3>
+      <div class="ds-specimens" data-klar-ds-elements="buttons" data-klar-ds-label="Buttons">
+        <a class="btn btn-primary" href="#" data-klar-ds-label="Primary link">Follow thread</a>
+        <button class="btn btn-primary" type="button" data-klar-ds-label="Primary button">Follow thread</button>
+        <a class="btn btn-secondary" href="#" data-klar-ds-label="Secondary link">Open drawer</a>
+        <button class="btn btn-secondary" type="button" data-klar-ds-label="Secondary button">Open drawer</button>
+        <a class="btn btn-outline" href="#" data-klar-ds-label="Outline link">Read label</a>
+        <button class="btn btn-outline" type="button" data-klar-ds-label="Outline button">Read label</button>
+        <a class="btn btn-ghost" href="#" data-klar-ds-label="Ghost link">Quiet mark</a>
+        <button class="btn btn-ghost" type="button" data-klar-ds-label="Ghost button">Quiet mark</button>
+        <a class="btn btn-primary btn-sm" href="#" data-klar-ds-label="Small primary link">Small pull</a>
+        <button class="btn btn-primary btn-sm" type="button" data-klar-ds-label="Small primary button">Small pull</button>
+        <a class="btn btn-primary btn-lg" href="#" data-klar-ds-label="Large primary link">Lift the sheet</a>
+        <button class="btn btn-primary btn-lg" type="button" data-klar-ds-label="Large primary button">Lift the sheet</button>
+      </div>
+
+      <h3 class="ds-subhead">Badges and tags</h3>
+      <div class="ds-specimens" data-klar-ds-elements="badges" data-klar-ds-label="Badges and tags">
+        <span class="badge" data-klar-ds-label="Badge">Cabinet note</span>
+        <span class="tag" data-klar-ds-label="Tag">rain hinge</span>
+        <span class="tag text-primary border border-primary" data-klar-ds-label="Primary tag">moth path</span>
+      </div>
+
+      <h3 class="ds-subhead">Navigation and links</h3>
+      <div class="ds-specimens" data-klar-ds-elements="navigation" data-klar-ds-label="Navigation">
+        <a class="nav-link" href="#" data-klar-ds-label="Navigation link">Drawer 01</a>
+        <a class="cta-link" href="#" data-klar-ds-label="CTA link">Read the field note</a>
+        <a class="footer-link" href="#" data-klar-ds-label="Footer link">Cabinet index</a>
+      </div>
+
+      <h3 class="ds-subhead">Cards, slips, specimens, and ledgers</h3>
+      <div class="ds-specimens ds-specimens--grid" data-klar-ds-elements="cards" data-klar-ds-label="Cards and specimens">
+        <article class="card" data-klar-ds-label="Card">
+          <div class="card__header">
+            <span class="specimen__label">OBJ-14 · sill dust</span>
+            <h3 class="card__title">The small weather inside a windowsill</h3>
+          </div>
+          <div class="card__body">
+            <p>Collected after the first warm rain. The dust formed a tide line around a dead beetle and two poplar seeds.</p>
+          </div>
+          <div class="card__footer">
+            <span class="tag">06:12</span>
+            <a class="cta-link" href="/article.html">Inspect</a>
+          </div>
+        </article>
+
+        <article class="specimen" data-klar-ds-label="Specimen">
+          <span class="specimen__pin" aria-hidden="true"></span>
+          <div class="specimen__body">
+            <span class="specimen__label">Specimen L-07</span>
+            <h3 class="specimen__title">A reflection that arrived late</h3>
+            <p>The spoon on the table caught a rectangle of sky four minutes after the sun left the glass.</p>
+            <a class="cta-link" href="/article.html">Follow evidence</a>
+          </div>
+        </article>
+
+        <div class="slip p-6" data-klar-ds-label="Slip">
+          <span class="specimen__label">Loose slip</span>
+          <p class="mt-2">If a thought is too fragile for a full entry, pin it here until it gathers a second witness.</p>
+        </div>
+
+        <div class="ledger" data-klar-ds-label="Ledger">
+          <div class="ledger__row">
+            <span class="ledger__code">L-01</span>
+            <p>Blue thread found under the bicycle stand.</p>
+          </div>
+          <div class="ledger__row">
+            <span class="ledger__code">L-02</span>
+            <p>Two pigeons changed direction at the same invisible point.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">Forms</h3>
+      <div class="ds-specimens ds-specimens--grid" data-klar-ds-elements="forms" data-klar-ds-label="Forms">
+        <form class="field-form" data-klar-ds-label="Field form">
+          <div class="field">
+            <label class="label" for="ds-name">Specimen label</label>
+            <input class="input" id="ds-name" name="name" type="text" value="Window moth, west pane" />
+          </div>
+          <div class="field">
+            <label class="label" for="ds-kind">Kind of note</label>
+            <select class="select" id="ds-kind" name="kind">
+              <option>Observation</option>
+              <option>Question</option>
+              <option>Correction</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="ds-message">Cabinet note</label>
+            <textarea class="textarea" id="ds-message" name="message">I noticed the moth only after its shadow moved.</textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Pin note</button>
+        </form>
+      </div>
+
+      <h3 class="ds-subhead">Container</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="containers" data-klar-ds-label="Container">
+        <div class="container ds-layout-sample" data-klar-ds-label="Default">Default cabinet tray with a comfortable reading width.</div>
+        <div class="container-narrow ds-layout-sample" data-klar-ds-label="Narrow">Narrow lifted sheet for long entries.</div>
+        <div class="container-wide ds-layout-sample" data-klar-ds-label="Wide">Wide table surface for assembled evidence.</div>
+      </div>
+
+      <h3 class="ds-subhead">Grid</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="grids" data-klar-ds-label="Grid">
+        <div class="grid grid-cols-1 gap-4" data-klar-ds-label="1 column"><div class="ds-mini">Single drawer</div><div class="ds-mini">Sequential note</div></div>
+        <div class="grid grid-cols-2 gap-4" data-klar-ds-label="2 columns"><div class="ds-mini">Pinned slip</div><div class="ds-mini">Marginal note</div></div>
+        <div class="grid grid-cols-3 gap-4" data-klar-ds-label="3 columns"><div class="ds-mini">Specimen</div><div class="ds-mini">Thread</div><div class="ds-mini">Date</div></div>
+      </div>
+
+      <h3 class="ds-subhead">Container and Grid</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="containers-and-grids" data-klar-ds-label="Container and Grid">
+        <div class="container grid grid-cols-1 gap-4" data-klar-ds-label="Default · 1 col"><div class="ds-mini">Collected entry</div><div class="ds-mini">Second line of evidence</div></div>
+        <div class="container grid grid-cols-2 gap-4" data-klar-ds-label="Default · 2 cols"><div class="ds-mini">Specimen</div><div class="ds-mini">Field note</div></div>
+        <div class="container grid grid-cols-3 gap-4" data-klar-ds-label="Default · 3 cols"><div class="ds-mini">Code</div><div class="ds-mini">Place</div><div class="ds-mini">Time</div></div>
+        <div class="container-narrow grid grid-cols-1 gap-4" data-klar-ds-label="Narrow · 1 col"><div class="ds-mini">Reading sheet</div><div class="ds-mini">Quiet paragraph</div></div>
+        <div class="container-narrow grid grid-cols-2 gap-4" data-klar-ds-label="Narrow · 2 cols"><div class="ds-mini">Note</div><div class="ds-mini">Aside</div></div>
+        <div class="container-narrow grid grid-cols-3 gap-4" data-klar-ds-label="Narrow · 3 cols"><div class="ds-mini">A</div><div class="ds-mini">B</div><div class="ds-mini">C</div></div>
+        <div class="container-wide grid grid-cols-1 gap-4" data-klar-ds-label="Wide · 1 col"><div class="ds-mini">Long table surface</div><div class="ds-mini">One broad finding</div></div>
+        <div class="container-wide grid grid-cols-2 gap-4" data-klar-ds-label="Wide · 2 cols"><div class="ds-mini">Cabinet left</div><div class="ds-mini">Cabinet right</div></div>
+        <div class="container-wide grid grid-cols-3 gap-4" data-klar-ds-label="Wide · 3 cols"><div class="ds-mini">Drawer</div><div class="ds-mini">Thread</div><div class="ds-mini">Slip</div></div>
+      </div>
+    </section>
+
+    <section class="ds-block" id="sections">
+      <h2>Sections</h2>
+      <p class="ds-note">Template-ready roots that authors can insert directly into a page. Each piece carries real journal-world content.</p>
+
+      <div class="ds-specimens ds-specimens--stack ds-sections" data-klar-ds-elements="Sections" data-klar-ds-label="Page sections">
+        <header class="site-header" data-klar-ds-label="Header">
+          <div class="site-header__inner container-wide">
+            <a class="brand" href="/index.html">
+              <span class="brand__mark" aria-hidden="true">✦</span>
+              <span class="brand__text">
+                <span>Field Journal</span>
+                <span class="brand__kicker">Light-trap cabinet</span>
+              </span>
+            </a>
+            <nav class="site-header__nav" aria-label="Primary navigation">
+              <a class="nav-link" href="/index.html">Cabinet</a>
+              <a class="nav-link" href="/article.html">Specimen</a>
+              <a class="nav-link" href="/contact.html">Leave note</a>
+            </nav>
+            <div class="site-header__actions">
+              <button class="btn btn-outline btn-sm menu-toggle" type="button" aria-label="Toggle navigation">Tabs</button>
+              <button class="btn btn-ghost btn-sm" type="button" aria-label="Toggle theme">Tone</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="entry-cabinet" data-klar-ds-label="Cabinet entry">
+          <div class="container-wide entry-cabinet__frame">
+            <div class="observation">
+              <span class="drawer-pull">Drawer 03 · active</span>
+              <h1 class="observation__title">Small phenomena with long shadows.</h1>
+              <p class="observation__lead">A private cabinet of field notes: things seen in passing, then kept until they begin to connect.</p>
+              <div class="cluster">
+                <a class="btn btn-primary" href="/article.html">Lift latest sheet</a>
+                <a class="btn btn-outline" href="/contact.html">Leave a note</a>
+              </div>
+            </div>
+            <div class="ledger">
+              <div class="ledger__row">
+                <span class="ledger__code">L-021</span>
+                <p>Three seed husks arranged themselves along the stairwell draft.</p>
+              </div>
+              <div class="ledger__row">
+                <span class="ledger__code">L-022</span>
+                <p>A spoon held the sky after the room had gone dark.</p>
+              </div>
+              <div class="ledger__row">
+                <span class="ledger__code">L-023</span>
+                <p>The moth returned to the screw head as if it were a moon.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="article-shell" data-klar-ds-label="Article cover">
+          <div class="container-narrow article-cover">
+            <div class="article-meta">
+              <span>Specimen L-023</span>
+              <span>North window</span>
+              <span>After rain</span>
+            </div>
+            <h1 class="article-title">The moth and the false moon.</h1>
+            <p class="observation__lead">An evening note about attraction, reflection, and the small navigations that happen on glass.</p>
+            <a class="cta-link" href="/article.html">Read the full entry</a>
+          </div>
+        </section>
+
+        <section class="section" data-klar-ds-label="Text content">
+          <article class="container-narrow prose">
+            <h1>The hinge collected the weather first</h1>
+            <p>By morning the cabinet smelled faintly of metal and wet paper. A thin line of water had gathered where the lower drawer met the frame, not enough to damage anything, but enough to make the brass pull cold.</p>
+            <p>I pressed a square of blotting paper into the seam and found the outline of the room repeated there: window dust, pollen, and one black grain that looked deliberate.</p>
+            <h2>What was kept</h2>
+            <ul>
+              <li>Two poplar seeds softened at the edge.</li>
+              <li>A crescent of dust lifted from the sill.</li>
+              <li>The impression of a moth wing, too faint to name.</li>
+            </ul>
+            <blockquote>The smallest evidence is often not an answer; it is a request to return later with cleaner hands.</blockquote>
+          </article>
+        </section>
+
+        <section class="section" data-klar-ds-label="Ledger list">
+          <div class="container ledger">
+            <div class="ledger__row">
+              <span class="ledger__code">Index / 04</span>
+              <p>When the tram passes, every hanging plant turns its leaves a fraction east.</p>
+            </div>
+            <div class="ledger__row">
+              <span class="ledger__code">Index / 05</span>
+              <p>The bookshop cat sleeps only on maps that include rivers.</p>
+            </div>
+            <div class="ledger__row">
+              <span class="ledger__code">Index / 06</span>
+              <p>A blue thread appeared twice: once in a pocket, once beneath the bicycle stand.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="contact-desk container-wide" data-klar-ds-label="Contact desk">
+          <div class="stack">
+            <span class="drawer-pull">Cabinet log</span>
+            <h1 class="article-title">Leave a note for the next inspection.</h1>
+            <p class="observation__lead">Send a sighting, a correction, or a small mystery that has followed you home.</p>
+            <div class="note-strip">Please include where the observation happened. Curiosity keeps better with a little weather attached.</div>
+          </div>
+          <form class="field-form" action="#" method="post">
+            <div class="field">
+              <label class="label" for="section-contact-name">Your name</label>
+              <input class="input" id="section-contact-name" name="name" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label class="label" for="section-contact-email">Return address</label>
+              <input class="input" id="section-contact-email" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label class="label" for="section-contact-message">Observation</label>
+              <textarea class="textarea" id="section-contact-message" name="message"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Pin note in cabinet</button>
+          </form>
+        </section>
+
+        <footer class="site-footer" data-klar-ds-label="Footer">
+          <div class="site-footer__inner container-wide">
+            <div class="flex flex-col gap-3">
+              <a class="brand" href="/index.html">
+                <span class="brand__mark" aria-hidden="true">✦</span>
+                <span class="brand__text">
+                  <span>Field Journal</span>
+                  <span class="brand__kicker">Kept by Mira Vale</span>
+                </span>
+              </a>
+              <p class="max-w-2xl">A cabinet for observations that have not decided what they mean yet.</p>
+            </div>
+            <nav class="cluster" aria-label="Footer navigation">
+              <a class="footer-link" href="/index.html">Cabinet</a>
+              <a class="footer-link" href="/article.html">Specimen</a>
+              <a class="footer-link" href="/contact.html">Leave note</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container-wide">
+      <div class="flex flex-col gap-3">
+        <a class="brand" href="/index.html">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__text">
+            <span>Field Journal</span>
+            <span class="brand__kicker">Design system registry</span>
+          </span>
+        </a>
+        <p class="max-w-3xl">This file is both a human guide and Klar’s machine-readable catalog of utility classes, components, and insertable sections.</p>
+      </div>
+      <nav class="cluster" aria-label="Design system footer">
+        <a class="footer-link" href="#top">Top</a>
+        <a class="footer-link" href="/index.html">Site home</a>
+        <a class="footer-link" href="/article.html">Article</a>
+        <a class="footer-link" href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Foundation utility manifest for the Klar editor.
+       Every value references a class that exists in style.css. -->
+  <script type="application/json" data-klar-ds>
+    {
+      "classes": {
+        "Background color": [
+          { "label": "Page", "value": "bg-background" },
+          { "label": "Foreground", "value": "bg-foreground" },
+          { "label": "Primary", "value": "bg-primary" },
+          { "label": "Secondary", "value": "bg-secondary" },
+          { "label": "Muted", "value": "bg-muted" },
+          { "label": "Accent", "value": "bg-accent" },
+          { "label": "Card", "value": "bg-card" },
+          { "label": "Destructive", "value": "bg-destructive" },
+          { "label": "Transparent", "value": "bg-transparent" }
+        ],
+        "Text color": [
+          { "label": "Body", "value": "text-foreground" },
+          { "label": "On foreground", "value": "text-background" },
+          { "label": "Primary", "value": "text-primary" },
+          { "label": "On primary", "value": "text-primary-foreground" },
+          { "label": "On secondary", "value": "text-secondary-foreground" },
+          { "label": "On accent", "value": "text-accent-foreground" },
+          { "label": "Muted", "value": "text-muted-foreground" },
+          { "label": "Destructive", "value": "text-destructive" },
+          { "label": "White", "value": "text-white" },
+          { "label": "Black", "value": "text-black" }
+        ],
+        "Border": [
+          { "label": "All none", "value": "border-0" },
+          { "label": "All small", "value": "border" },
+          { "label": "All medium", "value": "border-2" },
+          { "label": "All large", "value": "border-4" },
+          { "label": "Horizontal none", "value": "border-x-0" },
+          { "label": "Horizontal small", "value": "border-x" },
+          { "label": "Horizontal medium", "value": "border-x-2" },
+          { "label": "Horizontal large", "value": "border-x-4" },
+          { "label": "Vertical none", "value": "border-y-0" },
+          { "label": "Vertical small", "value": "border-y" },
+          { "label": "Vertical medium", "value": "border-y-2" },
+          { "label": "Vertical large", "value": "border-y-4" },
+          { "label": "Top none", "value": "border-t-0" },
+          { "label": "Top small", "value": "border-t" },
+          { "label": "Top medium", "value": "border-t-2" },
+          { "label": "Top large", "value": "border-t-4" },
+          { "label": "Right none", "value": "border-r-0" },
+          { "label": "Right small", "value": "border-r" },
+          { "label": "Right medium", "value": "border-r-2" },
+          { "label": "Right large", "value": "border-r-4" },
+          { "label": "Bottom none", "value": "border-b-0" },
+          { "label": "Bottom small", "value": "border-b" },
+          { "label": "Bottom medium", "value": "border-b-2" },
+          { "label": "Bottom large", "value": "border-b-4" },
+          { "label": "Left none", "value": "border-l-0" },
+          { "label": "Left small", "value": "border-l" },
+          { "label": "Left medium", "value": "border-l-2" },
+          { "label": "Left large", "value": "border-l-4" }
+        ],
+        "Border color": [
+          { "label": "Default", "value": "border-border" },
+          { "label": "Muted", "value": "border-muted" },
+          { "label": "Foreground", "value": "border-foreground" },
+          { "label": "Primary", "value": "border-primary" },
+          { "label": "Accent", "value": "border-accent" },
+          { "label": "Transparent", "value": "border-transparent" }
+        ],
+        "Font size": [
+          { "label": "XS", "value": "text-xs" },
+          { "label": "Small", "value": "text-sm" },
+          { "label": "Base", "value": "text-base" },
+          { "label": "Large", "value": "text-lg" },
+          { "label": "XL", "value": "text-xl" },
+          { "label": "2XL", "value": "text-2xl" },
+          { "label": "3XL", "value": "text-3xl" },
+          { "label": "4XL", "value": "text-4xl" },
+          { "label": "5XL", "value": "text-5xl" },
+          { "label": "4XL", "value": "md:text-4xl" },
+          { "label": "5XL", "value": "lg:text-5xl" }
+        ],
+        "Font weight": [
+          { "label": "Normal", "value": "font-normal" },
+          { "label": "Medium", "value": "font-medium" },
+          { "label": "Semibold", "value": "font-semibold" },
+          { "label": "Bold", "value": "font-bold" }
+        ],
+        "Line height": [
+          { "label": "Tight", "value": "leading-tight" },
+          { "label": "Snug", "value": "leading-snug" },
+          { "label": "Normal", "value": "leading-normal" },
+          { "label": "Relaxed", "value": "leading-relaxed" }
+        ],
+        "Letter spacing": [
+          { "label": "Tighter", "value": "tracking-tighter" },
+          { "label": "Tight", "value": "tracking-tight" },
+          { "label": "Normal", "value": "tracking-normal" },
+          { "label": "Wide", "value": "tracking-wide" },
+          { "label": "Wider", "value": "tracking-wider" }
+        ],
+        "Text": [
+          { "label": "Align left", "value": "text-left" },
+          { "label": "Align center", "value": "text-center" },
+          { "label": "Align right", "value": "text-right" },
+          { "label": "Uppercase", "value": "uppercase" },
+          { "label": "Italic", "value": "italic" },
+          { "label": "Underline", "value": "underline" },
+          { "label": "Truncate", "value": "truncate" },
+          { "label": "Sans font", "value": "font-sans" },
+          { "label": "Serif font", "value": "font-serif" },
+          { "label": "Mono font", "value": "font-mono" },
+          { "label": "Align left", "value": "md:text-left" }
+        ],
+        "Typography": [
+          { "label": "Display", "value": "text-5xl font-normal tracking-tighter leading-tight" },
+          { "label": "Heading 1", "value": "text-4xl font-normal tracking-tight leading-tight" },
+          { "label": "Heading 2", "value": "text-3xl font-normal tracking-tight leading-snug" },
+          { "label": "Heading 3", "value": "text-2xl font-normal leading-snug" },
+          { "label": "Lead", "value": "text-xl font-normal leading-relaxed" },
+          { "label": "Body", "value": "text-base font-normal leading-normal" },
+          { "label": "Small", "value": "text-sm font-normal leading-normal" },
+          { "label": "Meta", "value": "text-xs font-medium uppercase tracking-wider" }
+        ],
+        "Display": [
+          { "label": "Block", "value": "block" },
+          { "label": "Inline block", "value": "inline-block" },
+          { "label": "Inline", "value": "inline" },
+          { "label": "Flex", "value": "flex" },
+          { "label": "Inline flex", "value": "inline-flex" },
+          { "label": "Grid", "value": "grid" },
+          { "label": "Hidden", "value": "hidden" },
+          { "label": "Block", "value": "md:block" },
+          { "label": "Flex", "value": "md:flex" },
+          { "label": "Grid", "value": "md:grid" },
+          { "label": "Hidden", "value": "md:hidden" },
+          { "label": "Block", "value": "lg:block" },
+          { "label": "Flex", "value": "lg:flex" },
+          { "label": "Grid", "value": "lg:grid" },
+          { "label": "Hidden", "value": "lg:hidden" }
+        ],
+        "Flexbox": [
+          { "label": "Row", "value": "flex-row" },
+          { "label": "Column", "value": "flex-col" },
+          { "label": "Wrap", "value": "flex-wrap" },
+          { "label": "Flex 1", "value": "flex-1" },
+          { "label": "No shrink", "value": "flex-shrink-0" },
+          { "label": "Items start", "value": "items-start" },
+          { "label": "Items center", "value": "items-center" },
+          { "label": "Items end", "value": "items-end" },
+          { "label": "Justify start", "value": "justify-start" },
+          { "label": "Justify center", "value": "justify-center" },
+          { "label": "Justify between", "value": "justify-between" },
+          { "label": "Justify end", "value": "justify-end" },
+          { "label": "Row", "value": "md:flex-row" },
+          { "label": "Items center", "value": "md:items-center" },
+          { "label": "Justify between", "value": "md:justify-between" }
+        ],
+        "Grid columns": [
+          { "label": "1 column", "value": "grid-cols-1" },
+          { "label": "2 columns", "value": "grid-cols-2" },
+          { "label": "3 columns", "value": "grid-cols-3" },
+          { "label": "Span 1", "value": "col-span-1" },
+          { "label": "Span 2", "value": "col-span-2" },
+          { "label": "Span full", "value": "col-span-full" },
+          { "label": "2 columns", "value": "md:grid-cols-2" },
+          { "label": "3 columns", "value": "md:grid-cols-3" },
+          { "label": "Span 2", "value": "md:col-span-2" },
+          { "label": "2 columns", "value": "lg:grid-cols-2" },
+          { "label": "3 columns", "value": "lg:grid-cols-3" },
+          { "label": "Span 2", "value": "lg:col-span-2" }
+        ],
+        "Gap": [
+          { "label": "3XS", "value": "gap-1" },
+          { "label": "2XS", "value": "gap-2" },
+          { "label": "XS", "value": "gap-3" },
+          { "label": "Small", "value": "gap-4" },
+          { "label": "Medium", "value": "gap-6" },
+          { "label": "Large", "value": "gap-8" },
+          { "label": "XL", "value": "gap-12" },
+          { "label": "Large", "value": "md:gap-8" },
+          { "label": "XL", "value": "lg:gap-12" }
+        ],
+        "Margin": [
+          { "label": "Center horizontal", "value": "mx-auto" },
+          { "label": "All none", "value": "m-0" },
+          { "label": "All 2XS", "value": "m-2" },
+          { "label": "All small", "value": "m-4" },
+          { "label": "All medium", "value": "m-6" },
+          { "label": "All large", "value": "m-8" },
+          { "label": "All XL", "value": "m-12" },
+          { "label": "Horizontal none", "value": "mx-0" },
+          { "label": "Horizontal 2XS", "value": "mx-2" },
+          { "label": "Horizontal small", "value": "mx-4" },
+          { "label": "Horizontal medium", "value": "mx-6" },
+          { "label": "Horizontal large", "value": "mx-8" },
+          { "label": "Vertical none", "value": "my-0" },
+          { "label": "Vertical 2XS", "value": "my-2" },
+          { "label": "Vertical small", "value": "my-4" },
+          { "label": "Vertical large", "value": "my-8" },
+          { "label": "Vertical XL", "value": "my-12" },
+          { "label": "Vertical 2XL", "value": "my-16" },
+          { "label": "Top none", "value": "mt-0" },
+          { "label": "Top 2XS", "value": "mt-2" },
+          { "label": "Top small", "value": "mt-4" },
+          { "label": "Top medium", "value": "mt-6" },
+          { "label": "Top large", "value": "mt-8" },
+          { "label": "Top XL", "value": "mt-12" },
+          { "label": "Top 2XL", "value": "mt-16" },
+          { "label": "Right none", "value": "mr-0" },
+          { "label": "Right 2XS", "value": "mr-2" },
+          { "label": "Right small", "value": "mr-4" },
+          { "label": "Right medium", "value": "mr-6" },
+          { "label": "Right large", "value": "mr-8" },
+          { "label": "Right XL", "value": "mr-12" },
+          { "label": "Bottom none", "value": "mb-0" },
+          { "label": "Bottom 2XS", "value": "mb-2" },
+          { "label": "Bottom small", "value": "mb-4" },
+          { "label": "Bottom medium", "value": "mb-6" },
+          { "label": "Bottom large", "value": "mb-8" },
+          { "label": "Bottom XL", "value": "mb-12" },
+          { "label": "Bottom 2XL", "value": "mb-16" },
+          { "label": "Left none", "value": "ml-0" },
+          { "label": "Left 2XS", "value": "ml-2" },
+          { "label": "Left small", "value": "ml-4" },
+          { "label": "Left medium", "value": "ml-6" },
+          { "label": "Left large", "value": "ml-8" },
+          { "label": "Left XL", "value": "ml-12" },
+          { "label": "Vertical 2XL", "value": "md:my-16" },
+          { "label": "Vertical 2XL", "value": "lg:my-16" }
+        ],
+        "Padding": [
+          { "label": "All none", "value": "p-0" },
+          { "label": "All 2XS", "value": "p-2" },
+          { "label": "All XS", "value": "p-3" },
+          { "label": "All small", "value": "p-4" },
+          { "label": "All medium", "value": "p-6" },
+          { "label": "All large", "value": "p-8" },
+          { "label": "All XL", "value": "p-12" },
+          { "label": "Horizontal none", "value": "px-0" },
+          { "label": "Horizontal 2XS", "value": "px-2" },
+          { "label": "Horizontal XS", "value": "px-3" },
+          { "label": "Horizontal small", "value": "px-4" },
+          { "label": "Horizontal medium", "value": "px-6" },
+          { "label": "Horizontal large", "value": "px-8" },
+          { "label": "Vertical none", "value": "py-0" },
+          { "label": "Vertical 2XS", "value": "py-2" },
+          { "label": "Vertical XS", "value": "py-3" },
+          { "label": "Vertical small", "value": "py-4" },
+          { "label": "Vertical large", "value": "py-8" },
+          { "label": "Vertical XL", "value": "py-12" },
+          { "label": "Vertical 2XL", "value": "py-16" },
+          { "label": "Vertical 3XL", "value": "py-20" },
+          { "label": "Top none", "value": "pt-0" },
+          { "label": "Top 2XS", "value": "pt-2" },
+          { "label": "Top small", "value": "pt-4" },
+          { "label": "Top medium", "value": "pt-6" },
+          { "label": "Top large", "value": "pt-8" },
+          { "label": "Top XL", "value": "pt-12" },
+          { "label": "Top 2XL", "value": "pt-16" },
+          { "label": "Right none", "value": "pr-0" },
+          { "label": "Right 2XS", "value": "pr-2" },
+          { "label": "Right small", "value": "pr-4" },
+          { "label": "Right medium", "value": "pr-6" },
+          { "label": "Right large", "value": "pr-8" },
+          { "label": "Right XL", "value": "pr-12" },
+          { "label": "Bottom none", "value": "pb-0" },
+          { "label": "Bottom 2XS", "value": "pb-2" },
+          { "label": "Bottom small", "value": "pb-4" },
+          { "label": "Bottom medium", "value": "pb-6" },
+          { "label": "Bottom large", "value": "pb-8" },
+          { "label": "Bottom XL", "value": "pb-12" },
+          { "label": "Bottom 2XL", "value": "pb-16" },
+          { "label": "Left none", "value": "pl-0" },
+          { "label": "Left 2XS", "value": "pl-2" },
+          { "label": "Left small", "value": "pl-4" },
+          { "label": "Left medium", "value": "pl-6" },
+          { "label": "Left large", "value": "pl-8" },
+          { "label": "Left XL", "value": "pl-12" },
+          { "label": "Vertical 2XL", "value": "md:py-16" },
+          { "label": "Vertical 3XL", "value": "lg:py-20" }
+        ],
+        "Sizing": [
+          { "label": "Width full", "value": "w-full" },
+          { "label": "Height full", "value": "h-full" },
+          { "label": "Min height screen", "value": "min-h-screen" },
+          { "label": "Max width XL", "value": "max-w-xl" },
+          { "label": "Max width 2XL", "value": "max-w-2xl" },
+          { "label": "Max width 3XL", "value": "max-w-3xl" },
+          { "label": "Max width 4XL", "value": "max-w-4xl" },
+          { "label": "Max width 6XL", "value": "max-w-6xl" },
+          { "label": "Max width none", "value": "max-w-none" }
+        ],
+        "Radius": [
+          { "label": "None", "value": "rounded-none" },
+          { "label": "Small", "value": "rounded-sm" },
+          { "label": "Medium", "value": "rounded-md" },
+          { "label": "Large", "value": "rounded-lg" },
+          { "label": "Extra large", "value": "rounded-xl" },
+          { "label": "Full", "value": "rounded-full" }
+        ],
+        "Shadows": [
+          { "label": "None", "value": "shadow-none" },
+          { "label": "Small", "value": "shadow-sm" },
+          { "label": "Medium", "value": "shadow-md" },
+          { "label": "Large", "value": "shadow-lg" },
+          { "label": "Inner", "value": "shadow-inner" }
+        ],
+        "Position": [
+          { "label": "Relative", "value": "relative" },
+          { "label": "Absolute", "value": "absolute" },
+          { "label": "Sticky", "value": "sticky" },
+          { "label": "Fixed", "value": "fixed" },
+          { "label": "Inset 0", "value": "inset-0" },
+          { "label": "Top 0", "value": "top-0" },
+          { "label": "Right 0", "value": "right-0" },
+          { "label": "Bottom 0", "value": "bottom-0" },
+          { "label": "Left 0", "value": "left-0" },
+          { "label": "Z 10", "value": "z-10" },
+          { "label": "Z 20", "value": "z-20" }
+        ],
+        "Object fit & aspect": [
+          { "label": "Object cover", "value": "object-cover" },
+          { "label": "Aspect square", "value": "aspect-square" },
+          { "label": "Aspect video", "value": "aspect-video" }
+        ],
+        "Effects": [
+          { "label": "Overflow hidden", "value": "overflow-hidden" },
+          { "label": "Transition", "value": "transition" },
+          { "label": "Cursor pointer", "value": "cursor-pointer" },
+          { "label": "Screen-reader only", "value": "sr-only" }
+        ],
+        "Layout primitives": [
+          { "label": "Section", "value": "section" },
+          { "label": "Stack", "value": "stack" },
+          { "label": "Cluster", "value": "cluster" }
+        ],
+        "Rich text": [
+          { "label": "Prose", "value": "prose" }
+        ],
+        "Container": [
+          { "label": "Default", "value": "container" },
+          { "label": "Narrow", "value": "container-narrow" },
+          { "label": "Wide", "value": "container-wide" }
+        ],
+        "Grid": [
+          { "label": "1 column", "value": "grid grid-cols-1" },
+          { "label": "2 columns", "value": "grid grid-cols-2" },
+          { "label": "3 columns", "value": "grid grid-cols-3" }
+        ],
+        "Container and Grid": [
+          { "label": "Default · 1 col", "value": "container grid grid-cols-1" },
+          { "label": "Default · 2 cols", "value": "container grid grid-cols-2" },
+          { "label": "Default · 3 cols", "value": "container grid grid-cols-3" },
+          { "label": "Narrow · 1 col", "value": "container-narrow grid grid-cols-1" },
+          { "label": "Narrow · 2 cols", "value": "container-narrow grid grid-cols-2" },
+          { "label": "Narrow · 3 cols", "value": "container-narrow grid grid-cols-3" },
+          { "label": "Wide · 1 col", "value": "container-wide grid grid-cols-1" },
+          { "label": "Wide · 2 cols", "value": "container-wide grid grid-cols-2" },
+          { "label": "Wide · 3 cols", "value": "container-wide grid grid-cols-3" }
+        ]
+      }
+    }
+  </script>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[aria-label="Toggle theme"]');
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          document.documentElement.classList.toggle('dark');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

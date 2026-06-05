@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Leave a sighting, correction, or small mystery for Mira Vale’s Field Journal of Curiosity." />
+  <title>Leave a Cabinet Note · Field Journal of Curiosity</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner container-wide">
+      <a class="brand" href="index.html" aria-label="Field Journal of Curiosity home">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__text">
+          <span>Field Journal</span>
+          <span class="brand__kicker">Light-trap cabinet</span>
+        </span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Cabinet</a>
+        <a class="nav-link" href="article.html">Specimen</a>
+        <a class="nav-link" href="contact.html" aria-current="page">Leave note</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="btn btn-outline btn-sm menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Tabs</button>
+        <button class="btn btn-ghost btn-sm" type="button" aria-label="Toggle theme">Tone</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-desk container-wide">
+      <div class="stack" data-reveal>
+        <span class="drawer-pull">Cabinet log · open</span>
+        <h1 class="article-title">Leave a note for the next inspection.</h1>
+        <p class="observation__lead">
+          The cabinet accepts sightings, corrections, coincidences, and questions that have begun to gather dust at the edge of your attention.
+        </p>
+        <div class="note-strip">
+          Please include where the observation happened. Curiosity keeps better with a little weather attached.
+        </div>
+      </div>
+
+      <form class="field-form" action="https://example.com/field-note" method="post" data-reveal>
+        <div class="field">
+          <label class="label" for="name">Specimen label / your name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="A. Finch, or the name you use for notes" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="email">Return address</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="kind">Kind of offering</label>
+          <select class="select" id="kind" name="kind">
+            <option value="observation">Observation</option>
+            <option value="question">Question</option>
+            <option value="correction">Correction</option>
+            <option value="thread">Possible thread between entries</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="place">Place and weather</label>
+          <input class="input" id="place" name="place" type="text" placeholder="Under the station clock, dry wind, 16:40" />
+        </div>
+
+        <div class="field">
+          <label class="label" for="message">Observation</label>
+          <textarea class="textarea" id="message" name="message" placeholder="Write the small thing as plainly as you can. What repeated? What moved? What refused to become ordinary?" required></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Pin note in cabinet</button>
+      </form>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="slip p-6" data-reveal>
+          <span class="specimen__label">What belongs here</span>
+          <p class="mt-2">
+            A pattern you saw twice. A sound with no source. A found object that seemed too deliberate for the pavement.
+          </p>
+        </article>
+
+        <article class="slip p-6" data-reveal>
+          <span class="specimen__label">What helps</span>
+          <p class="mt-2">
+            Hour, weather, direction of light, nearby smells, repeated details, and the part you almost decided not to mention.
+          </p>
+        </article>
+
+        <article class="slip p-6" data-reveal>
+          <span class="specimen__label">What happens next</span>
+          <p class="mt-2">
+            Mira reads slowly, makes a ledger mark, and may place your note beside an older specimen if a thread appears.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container ledger" data-reveal>
+        <div class="ledger__row">
+          <span class="ledger__code">Recent note · received</span>
+          <p>“The same green bottle cap was on three different windowsills along Dacre Lane. Each one faced west.”</p>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__code">Recent note · filed</span>
+          <p>“A paper receipt blew in circles around my ankle until I read the first line. It was for oranges.”</p>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__code">Recent note · pending</span>
+          <p>“There is a stair in the library that clicks only when someone carries flowers.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container-narrow stack text-center" data-reveal>
+        <span class="drawer-pull mx-auto">If the form feels too bright</span>
+        <h2 class="text-4xl leading-tight">Write as if labeling a drawer.</h2>
+        <p class="observation__lead mx-auto">
+          One true sentence is enough: “At 6:10, after rain, a moth circled the screw in my window latch.” The cabinet can wait for meaning.
+        </p>
+        <div class="cluster justify-center">
+          <a class="btn btn-outline" href="article.html">Read the latest specimen</a>
+          <a class="btn btn-secondary" href="index.html">Return to cabinet</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container-wide">
+      <div class="flex flex-col gap-3">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__text">
+            <span>Field Journal</span>
+            <span class="brand__kicker">Kept by Mira Vale</span>
+          </span>
+        </a>
+        <p class="max-w-2xl">A cabinet for observations that have not decided what they mean yet.</p>
+      </div>
+      <nav class="cluster" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Cabinet</a>
+        <a class="footer-link" href="article.html">Specimen</a>
+        <a class="footer-link" href="contact.html">Leave note</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="journal.js"></script>
+</body>
+</html>

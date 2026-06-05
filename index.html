@@ -1,14 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>klar-site-11</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <h1>klar-site-11</h1>
-    <p>Edit this page with Klar.</p>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A digital Field Journal of Curiosity kept as a light-trap cabinet of observations, questions, and small discoveries." />
+  <title>Field Journal of Curiosity · Light-trap Cabinet</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner container-wide">
+      <a class="brand" href="index.html" aria-label="Field Journal of Curiosity home">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span class="brand__text">
+          <span>Field Journal</span>
+          <span class="brand__kicker">Light-trap cabinet</span>
+        </span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Cabinet</a>
+        <a class="nav-link" href="article.html">Specimen</a>
+        <a class="nav-link" href="contact.html">Leave note</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="btn btn-outline btn-sm menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Tabs</button>
+        <button class="btn btn-ghost btn-sm" type="button" aria-label="Toggle theme">Tone</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="entry-cabinet">
+      <div class="container-wide entry-cabinet__frame">
+        <div class="observation" data-reveal>
+          <span class="drawer-pull">Drawer 03 · currently warm</span>
+          <h1 class="observation__title">Small phenomena with long shadows.</h1>
+          <p class="observation__lead">
+            This is Mira Vale’s light-trap cabinet: a field journal for observations too small to become conclusions, but too persistent to leave outside.
+          </p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="article.html">Lift latest sheet</a>
+            <a class="btn btn-outline" href="#ledger">Read cabinet ledger</a>
+          </div>
+        </div>
+
+        <aside class="ledger" id="ledger" aria-label="Cabinet ledger" data-reveal>
+          <div class="ledger__row">
+            <span class="ledger__code">L-021 · stair draft</span>
+            <p>Three seed husks arranged themselves along the stairwell draft, each pointing toward a door that had not opened.</p>
+          </div>
+          <div class="ledger__row">
+            <span class="ledger__code">L-022 · spoon sky</span>
+            <p>A teaspoon held the last rectangle of evening after the room had already gone dark.</p>
+          </div>
+          <div class="ledger__row">
+            <span class="ledger__code">L-023 · north window</span>
+            <p>The moth returned to the same screw head as if it were a moon. Entry sheet newly pinned.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container-wide grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <article class="specimen md:col-span-2" data-reveal>
+          <span class="specimen__pin" aria-hidden="true"></span>
+          <div class="specimen__body">
+            <span class="specimen__label">Latest lifted sheet · specimen L-023</span>
+            <h2 class="specimen__title">The moth and the false moon</h2>
+            <p class="text-lg">
+              At 21:47, after a rain that made every surface slightly audible, a moth began circling the brass screw in the north window latch. The screw reflected the lamp as a dull amber dot.
+            </p>
+            <p>
+              I watched for nine minutes. It did not seem trapped by light exactly. It seemed to be consulting a smaller, more private version of it.
+            </p>
+            <div class="cluster">
+              <a class="btn btn-primary" href="article.html">Read the pinned entry</a>
+              <span class="tag">after rain</span>
+              <span class="tag">glass</span>
+              <span class="tag">navigation</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="stack" aria-label="Loose slips" data-reveal>
+          <div class="slip p-6">
+            <span class="specimen__label">Loose slip · question</span>
+            <p class="mt-2">Do small creatures mistake reflections for instructions, or do we only call it a mistake because we are not invited?</p>
+          </div>
+          <div class="slip p-6">
+            <span class="specimen__label">Loose slip · instruction</span>
+            <p class="mt-2">Return to the latch in dry weather. Bring a blue pencil and do not clean the glass first.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section py-12">
+      <div class="container-narrow stack text-center">
+        <span class="drawer-pull mx-auto">How to move through the cabinet</span>
+        <h2 class="text-4xl leading-tight">Not by menu. By evidence.</h2>
+        <p class="observation__lead mx-auto">
+          The tabs above are only drawer pulls. The real path is slower: read a label, follow a thread, lift one sheet, notice what has been written in the margin, and decide whether the cabinet has changed the room around you.
+        </p>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container ledger" data-reveal>
+        <div class="ledger__row">
+          <span class="ledger__code">Rule 01</span>
+          <p>Every page is a partially opened drawer or pinned slip. Edges matter. White space is the felt lining around the specimen.</p>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__code">Rule 02</span>
+          <p>Labels come first: place, hour, weather, uncertainty. Explanation arrives only after the hand has slowed down.</p>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__code">Rule 03</span>
+          <p>No entry is isolated. A thread, even a faint one, should lead somewhere else in the cabinet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container-wide grid grid-cols-1 md:grid-cols-2 gap-8">
+        <article class="card" data-reveal>
+          <div class="card__header">
+            <span class="specimen__label">Older drawer · L-018</span>
+            <h2 class="card__title">The bookshop cat and the river maps</h2>
+          </div>
+          <div class="card__body">
+            <p>
+              The cat on Bellweather Street sleeps on maps only when a river crosses the paper. Can ink remember coolness? Can paper?
+            </p>
+            <ul class="thread-list">
+              <li class="thread-list__item">Observed on three separate afternoons.</li>
+              <li class="thread-list__item">Ignored mountain maps, railway maps, and one atlas of clouds.</li>
+            </ul>
+          </div>
+          <div class="card__footer">
+            <span class="tag">unverified</span>
+            <a class="cta-link" href="contact.html">Send related sighting</a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="card__header">
+            <span class="specimen__label">Older drawer · L-019</span>
+            <h2 class="card__title">Blue thread beneath the bicycle stand</h2>
+          </div>
+          <div class="card__body">
+            <p>
+              A length of blue sewing thread appeared beneath the bicycle stand on Tuesday, then again inside my coat pocket on Thursday. No garment in the house uses that color.
+            </p>
+            <div class="note-strip">
+              Possible explanation: tailor’s shop on Mallow Lane. Better explanation: the city is trying to mend itself.
+            </div>
+          </div>
+          <div class="card__footer">
+            <span class="tag">thread mark</span>
+            <a class="cta-link" href="article.html">Compare with moth entry</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="contact-desk container-wide">
+        <div class="stack" data-reveal>
+          <span class="drawer-pull">Cabinet log</span>
+          <h2 class="article-title">Have you found a small persistence?</h2>
+          <p class="observation__lead">
+            A repeated sound, an object that changes places, a pattern that refuses to become useful — send it as a note for the cabinet.
+          </p>
+        </div>
+        <div class="slip p-8" data-reveal>
+          <span class="specimen__label">Preferred offerings</span>
+          <ul class="thread-list mt-4">
+            <li class="thread-list__item">A place precise enough to return to.</li>
+            <li class="thread-list__item">The weather, if the weather seemed involved.</li>
+            <li class="thread-list__item">What you think it might mean, and what you hope it does not.</li>
+          </ul>
+          <a class="btn btn-primary mt-6" href="contact.html">Leave a cabinet note</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container-wide">
+      <div class="flex flex-col gap-3">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">✦</span>
+          <span class="brand__text">
+            <span>Field Journal</span>
+            <span class="brand__kicker">Kept by Mira Vale</span>
+          </span>
+        </a>
+        <p class="max-w-2xl">A cabinet for observations that have not decided what they mean yet.</p>
+      </div>
+      <nav class="cluster" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Cabinet</a>
+        <a class="footer-link" href="article.html">Specimen</a>
+        <a class="footer-link" href="contact.html">Leave note</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="journal.js"></script>
+</body>
 </html>
